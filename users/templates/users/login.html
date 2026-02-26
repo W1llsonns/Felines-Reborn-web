@@ -6,5 +6,12 @@
 
 {% block content %}
   Felines Reborn
-  <h1>Log up, new Adventurer!</h1>
+  <h1>Log in, new Adventurer!</h1>
+  <form class="form" action="/users/login/" method="post">
+    {% csrf_token %}
+    {{ form }}
+    {% if request.GET.next %}
+      <input type="hidden" name="next" value="{{ request.GET.next }}">
+    {% endif %}
+    <button class="btn btn-primary" type="submit">Log in</button>
 {% endblock %}

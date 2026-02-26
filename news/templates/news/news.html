@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  News
+{% endblock %}
+
+{% block content %}
+  <div class="container-fluid">
+    <div class="row">
+      <h1>News List</h1>
+    </div>
+    <div class="row text-center">
+      {% for item in news %}
+      <div class="row">
+        <div class="col-sm-12">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.content }}</p>
+          <p><small>Published on {{ item.created_at }}</small></p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+{% endblock %}

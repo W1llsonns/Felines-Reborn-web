@@ -7,4 +7,10 @@
 {% block content %}
   Felines Reborn
   <h1>Sign up, new Adventurer!</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sign Up</button>
+  </form>
+  
 {% endblock %}

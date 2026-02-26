@@ -1,9 +1,52 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-        About
-      {% endblock %}
+  Server Information
+{% endblock %}
 
 {% block content %}
-            Felines Reborn
-        {% endblock %}
+  <div class="container-fluid">
+    <h1>Felines Reborn</h1>
+    <div class="col">
+      <div class="row text-center">
+        <h3>Server Status</h3>
+        <p>Online</p>
+        <p>Players Online: 2137</p>
+        <p>Max Players: 1000</p>
+        <p>Server Uptime: 99.9%</p>
+      </div>
+      <div class="row">
+        <div class="row text-center">
+          <h3>Server Settings</h3>
+        <div class="col">
+          <p>Server Rates</p>
+          <p>Exp Rate: 15x</p>
+          <p>SP Rate: 15x</p>
+          <p>Adena Rate: 15x</p>
+          <p>Drop Rate: 10x</p>
+        </div>
+        <div class="col">
+          <p>Server Drop Rates</p>
+          <p>Drop Spoil Rate: 10x</p>
+          <p>Drop Quest Rate: 10x</p>
+          <p>Drop Raid Boss Rate: 10x</p>
+          <p>Drop Grand Boss Rate: 10x</p>
+          <p>Drop Herb Rate: 10x</p>
+          <p>Drop Scroll Rate: 10x</p>
+          <p>Drop Enchant Scroll Rate: 10x</p>
+        </div> 
+        </div>
+      </div>
+      <div class="row text-center">
+        <h3>Server Information</h3>
+        <p>Server Name: Felines Reborn</p>
+        <p>Server Version: 1.0.0</p>
+        <p>Server Maintenance: every wednesday</p>
+        <p>Server first launch: 01-03-2026</p>
+        <p>Server location: PL</p>
+        <p>Server Discord: Link</p>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}

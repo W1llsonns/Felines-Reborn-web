@@ -16,7 +16,7 @@
         }
     </style>
 </head>
-<body>
+<body class="bg-dark-subtle text-light">
 
 <!--  NAVBAR FULL WIDTH -->
 <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
@@ -33,25 +33,51 @@
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav me-auto">
         <li class="nav-item">
-          <a class="nav-link active" href="/">Home</a>
+          <a class="nav-link active" href="{% url 'home' %}">Home</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/">News</a>
+          <a class="nav-link" href="{% url 'news:news' %}">News</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/about">Server Info</a>
+          <a class="nav-link" href="{% url 'about' %}">Server Info</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="/">Roadmap</a>
+          <a class="nav-link" href="{% url 'roadmap' %}">Roadmap</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/">Download</a>
-        </li>
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="/">Download</a>
+          </li>
+          {% if user.is_staff %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+              CMS
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'news:add_news' %}">Add News</a></li>
+              <li><a class="dropdown-item" href="{% url 'roadmap' %}">Add Map</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin:index' %}">Admin Panel</a>
+          </li>
+          {% endif %}
+        {% endif %}
       </ul>
 
-      <span class="navbar-text text-light">
-        <a class="nav-link" href="{% url 'users:user' %}">Account</a>
-      </span>
+      <div class="dropdown">
+        <a class="nav-link text-light" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+          Account
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          {% if user.is_authenticated %}
+            <li><a class="dropdown-item" href="{% url 'users:user' %}">Profile</a></li>
+            <li><a class="dropdown-item" href="{% url 'users:logout' %}">Logout</a></li>
+          {% else %}
+            <li><a class="dropdown-item" href="{% url 'users:login' %}">Login</a></li>
+            <li><a class="dropdown-item" href="{% url 'users:register' %}">Register</a></li>
+          {% endif %}
+        </ul>
 
     </div>
   </div>
@@ -59,7 +85,7 @@
 
 
 <!--  MAIN 80% -->
-<main class="main-content text-center mt-4">
+<main class="main-content mt-4">
     <div class="bg-success p-3">
         {% block content %}
             Felines Reborn
