@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+      {% block title %}
+        Felines Reborn
+      {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        .main-content {
+            width: 80%;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<!--  NAVBAR FULL WIDTH -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" href="#">Felines Reborn</a>
+
+    <button class="navbar-toggler" type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/">News</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/about">Server Info</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/">Roadmap</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/">Download</a>
+        </li>
+      </ul>
+
+      <span class="navbar-text text-light">
+        Log In
+      </span>
+
+    </div>
+  </div>
+</nav>
+
+
+<!--  MAIN 80% -->
+<main class="main-content text-center mt-4">
+    <div class="bg-success p-3">
+        {% block content %}
+            Felines Reborn
+        {% endblock %}
+    </div>
+</main>
+
+<footer></footer>
+
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
