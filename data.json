@@ -1,0 +1,144 @@
+[
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2026-02-26T19:07:47.343Z",
+    "user": 1,
+    "content_type": 7,
+    "object_id": "1",
+    "object_repr": "Test #1",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2026-02-26T19:07:53.214Z",
+    "user": 1,
+    "content_type": 7,
+    "object_id": "2",
+    "object_repr": "Test #2",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2026-02-26T19:08:01.550Z",
+    "user": 1,
+    "content_type": 7,
+    "object_id": "3",
+    "object_repr": "Test #3",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$blr62WS64epI9sYWKeqtzl$KhkVNH091Wr60/AbY6MHDKTRvYz10O7YpAO+HDErvDM=",
+    "last_login": "2026-02-27T08:10:40.946Z",
+    "is_superuser": true,
+    "username": "willsonn",
+    "first_name": "",
+    "last_name": "",
+    "email": "patrykwilla96@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-02-26T16:43:03.204Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "news.news",
+  "pk": 1,
+  "fields": {
+    "title": "Test #1",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse at vulputate erat. Curabitur id porttitor nisl, vitae vehicula magna. Etiam.",
+    "created_at": "2026-02-26T19:07:47.342Z"
+  }
+},
+{
+  "model": "news.news",
+  "pk": 2,
+  "fields": {
+    "title": "Test #2",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse at vulputate erat. Curabitur id porttitor nisl, vitae vehicula magna. Etiam.",
+    "created_at": "2026-02-26T19:07:53.213Z"
+  }
+},
+{
+  "model": "news.news",
+  "pk": 3,
+  "fields": {
+    "title": "Test #3",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse at vulputate erat. Curabitur id porttitor nisl, vitae vehicula magna. Etiam.",
+    "created_at": "2026-02-26T19:08:01.549Z"
+  }
+},
+{
+  "model": "news.news",
+  "pk": 4,
+  "fields": {
+    "title": "Test #4",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse at vulputate erat. Curabitur id porttitor nisl, vitae vehicula magna. Etiam.",
+    "created_at": "2026-02-26T21:33:52.789Z"
+  }
+},
+{
+  "model": "news.news",
+  "pk": 5,
+  "fields": {
+    "title": "Test #5",
+    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse at vulputate erat. Curabitur id porttitor nisl, vitae vehicula magna. Etiam.",
+    "created_at": "2026-02-26T21:36:46.156Z"
+  }
+},
+{
+  "model": "roadmap.map",
+  "pk": 1,
+  "fields": {
+    "name": "Test #1",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dignissim mauris mauris, quis porttitor felis imperdiet eget. Proin eleifend sit amet leo at efficitur. Suspendisse.",
+    "est_release": "Q1",
+    "created_at": "2026-02-27T09:10:09.453Z"
+  }
+},
+{
+  "model": "roadmap.map",
+  "pk": 2,
+  "fields": {
+    "name": "Test #2",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dignissim mauris mauris, quis porttitor felis imperdiet eget. Proin eleifend sit amet leo at efficitur. Suspendisse.",
+    "est_release": "Q3",
+    "created_at": "2026-02-27T09:10:28.711Z"
+  }
+},
+{
+  "model": "roadmap.map",
+  "pk": 3,
+  "fields": {
+    "name": "Test #3",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dignissim mauris mauris, quis porttitor felis imperdiet eget. Proin eleifend sit amet leo at efficitur. Suspendisse.",
+    "est_release": "Q4",
+    "created_at": "2026-02-27T09:10:41.217Z"
+  }
+},
+{
+  "model": "roadmap.map",
+  "pk": 4,
+  "fields": {
+    "name": "Test #3",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce dignissim mauris mauris, quis porttitor felis imperdiet eget. Proin eleifend sit amet leo at efficitur. Suspendisse.",
+    "est_release": "Q4",
+    "created_at": "2026-02-27T09:12:39.068Z"
+  }
+}
+]

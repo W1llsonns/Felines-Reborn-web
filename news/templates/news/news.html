@@ -5,23 +5,44 @@
 {% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <div class="row">
-      <h1>News List</h1>
-    </div>
-    <div class="row text-center">
-      {% for item in news %}
-      <div class="row">
-        <div class="col-sm-12">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.content }}</p>
-          <p><small>Published on {{ item.created_at }}</small></p>
-          <hr class="w-50 mx-auto border border-light opacity-50">
-          <br>
+<div class="news-simple">
+
+  <h1 class="page-title mb-4">News</h1>
+
+  <div class="news-list">
+
+    {% for item in news %}
+      <article class="news-item">
+        <h3 class="news-item__title">
+          {{ item.title }}
+        </h3>
+
+        <div class="news-item__meta">
+          Published on {{ item.created_at }}
         </div>
-      </div>
-      {% endfor %}
-    </div>
+
+        <p class="news-item__excerpt">
+          {{ item.content|truncatechars:220 }}
+        </p>
+
+        {% if not forloop.last %}
+          <div class="news-sep" aria-hidden="true">
+            <svg viewBox="0 0 900 24" class="sep-svg" role="img" focusable="false">
+              <path d="M10 12H360" />
+              <path d="M540 12H890" />
+              <path d="M430 12c10-10 30-10 40 0c-10 10-30 10-40 0Z" />
+              <path d="M420 12c20-18 40-18 60 0" />
+              <path d="M420 12c20 18 40 18 60 0" />
+            </svg>
+          </div>
+        {% endif %}
+
+      </article>
+    {% empty %}
+      <p class="text-muted">No news yet.</p>
+    {% endfor %}
+
   </div>
-  
+
+</div>
 {% endblock %}

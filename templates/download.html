@@ -1,0 +1,118 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  Download
+{% endblock %}
+
+{% block content %}
+<div class="container my-2 download-wrap">
+
+  <!-- HERO -->
+  <section class="download-hero py-1">
+    <div class="download-hero__inner text-center">
+      <h1 class="download-hero__title">Download Center</h1>
+      <p class="download-hero__subtitle text-muted">
+        Download the full game client or the server patch pack for Felines Reborn.
+      </p>
+    </div>
+  </section>
+
+  <!-- TWO CARDS -->
+    <div class="row g-4 mt-1">
+
+        <!-- FULL GAME CLIENT -->
+        <div class="col-12 col-lg-6">
+        <div class="card download-card h-100">
+            <div class="card-body p-4 p-md-5">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h2 class="h4 fw-bold mb-0">Game Client (Full)</h2>
+                    <span class="badge rounded-pill download-badge">High Five</span>
+                </div>
+
+                <p class="text-muted mt-3 mb-4">
+                    Complete Lineage II client (High Five). After installing, download the server pack on the right
+                    to connect to our server.
+                </p>
+
+                <div class="download-source-box mb-4">
+                    <div class="small text-muted mb-1">Source:</div>
+                    <div class="fw-semibold">archive.org</div>
+                    <div class="small text-muted mt-2">
+                        Note: external link — download speed depends on Archive.org mirrors.
+                    </div>
+                </div>
+
+                <a class="btn btn-primary btn-lg w-100"
+                    href="https://archive.org/details/lineage-ii-high-five.-7z"
+                    target="_blank" rel="noopener noreferrer">
+                    Download Full Client
+                </a>
+
+                <div class="mt-3 small text-muted">
+                    Tip: I can add a short “How to extract .7z” and “Where to place the patch” section.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVER PACK -->
+    <div class="col-12 col-lg-6">
+        <div class="card download-card h-100">
+            <div class="card-body p-4 p-md-5">
+            <div class="d-flex align-items-center justify-content-between">
+                <h2 class="h4 fw-bold mb-0">Server Pack (Patch)</h2>
+                <span class="badge rounded-pill download-badge">Felines Pack</span>
+            </div>
+
+            <p class="download-muted mt-3 mb-4">
+                This pack includes the required files to connect to our server (e.g. system/patch, l2.ini, hosts, etc.).
+                Download it and extract into your game folder as instructed.
+            </p>
+
+            <div class="download-source-box mb-4">
+                <div class="small download-muted mb-1">Source:</div>
+                <div class="fw-semibold">Felines Reborn website</div>
+                <div class="small download-muted mt-2">
+                    Note: placeholder for now — the download endpoint will be added later.
+                </div>
+            </div>
+
+            <!-- Dummy button: looks real, does nothing -->
+            <button type="button" class="btn btn-primary btn-lg w-100">
+                Download Server Pack
+            </button>
+
+                <div class="small download-muted mt-3">
+                    Quick install: extract into your Lineage II folder and overwrite when prompted.
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  <!-- HELP -->
+  <section class="card download-card mt-4">
+    <div class="card-body p-4 p-md-5">
+      <h3 class="h5 fw-bold mb-3">Having trouble downloading?</h3>
+
+      <div class="row g-3 small text-muted">
+        <div class="col-12 col-md-6 p-1">
+          <div class="download-help__box px-4">
+            <div class="fw-semibold text-light mb-1">Game client</div>
+                If Archive.org is slow, try a different browser or download during off-peak hours.
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 p-1">
+          <div class="download-help__box px-4">
+            <div class="fw-semibold text-light mb-1">Server pack</div>
+                If the patch doesn’t apply, verify your game folder and ensure the pack matches your chronicle.
+            </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+{% endblock %}

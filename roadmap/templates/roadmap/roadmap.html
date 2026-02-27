@@ -5,16 +5,50 @@
 {% endblock %}
 
 {% block content %}
-<div class="container-fluid text-center">
-  <div class="row">
-    <h1>Roadmap Update</h1>
+<div class="roadmap-wrap">
+
+  <header class="roadmap-header">
+    <h1 class="page-title mb-1">Roadmap</h1>
+    <p class="text-muted mb-0">Upcoming features, updates and milestones.</p>
+  </header>
+
+  <div class="row g-3 g-lg-4 mt-3 mb-4">
     {% for map in maps %}
-      <div class="col-sm-4">
-        <h3>{{ map.name }}</h3>
-        <p>{{ map.description }}</p>
-        <p><strong>Estimated Release:</strong> {{ map.est_release }}</p>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="roadmap-card h-100">
+          <div class="roadmap-card__top">
+            <h3 class="roadmap-card__title">{{ map.name }}</h3>
+            <span class="roadmap-badge">{{ map.est_release }}</span>
+          </div>
+
+          <div class="roadmap-card__sep" aria-hidden="true">
+            <svg viewBox="0 0 900 24" class="sep-svg" focusable="false">
+              <path d="M10 12H360" />
+              <path d="M540 12H890" />
+              <path d="M430 12c10-10 30-10 40 0c-10 10-30 10-40 0Z" />
+              <path d="M420 12c20-18 40-18 60 0" />
+              <path d="M420 12c20 18 40 18 60 0" />
+            </svg>
+          </div>
+
+          <p class="roadmap-card__desc mb-0">
+            {{ map.description }}
+          </p>
+
+          <div class="roadmap-card__meta text-muted">
+            Estimated Release: <span class="roadmap-card__metaStrong">{{ map.est_release }}</span>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="card p-4">
+          <h4 class="mb-1">No roadmap items yet</h4>
+          <p class="text-muted mb-0">Add your first milestone in CMS/Admin.</p>
+        </div>
       </div>
     {% endfor %}
   </div>
+
 </div>
 {% endblock %}

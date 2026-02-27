@@ -5,12 +5,100 @@
 {% endblock %}
 
 {% block content %}
-  Felines Reborn
-  <h1>Sign up, new Adventurer!</h1>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Sign Up</button>
-  </form>
-  
+<div class="auth-wrap">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-10 col-xl-8 mt-3 mb-5">
+
+      <section class="auth-card">
+        <div class="auth-card__header">
+          <div class="text-muted small mb-1">Felines Reborn</div>
+          <h1 class="auth-card__title mb-2">Sign up, Adventurer</h1>
+          <p class="text-muted mb-0">Create your account to join the world of Felines Reborn.</p>
+        </div>
+
+        <form method="post" action="{% url 'users:register' %}" class="mt-4">
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2 mb-3">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          {# Username #}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.username.id_for_label }}">Username</label>
+            <input
+              type="text"
+              name="{{ form.username.html_name }}"
+              id="{{ form.username.id_for_label }}"
+              value="{{ form.username.value|default_if_none:'' }}"
+              class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+              autocomplete="username"
+            >
+            {% if form.username.help_text %}
+              <div class="form-text text-muted">{{ form.username.help_text|safe }}</div>
+            {% endif %}
+            {% if form.username.errors %}
+              <div class="invalid-feedback d-block">{{ form.username.errors }}</div>
+            {% endif %}
+          </div>
+
+          {# Password 1 #}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password1.id_for_label }}">Password</label>
+            <input
+              type="password"
+              name="{{ form.password1.html_name }}"
+              id="{{ form.password1.id_for_label }}"
+              class="form-control {% if form.password1.errors %}is-invalid{% endif %}"
+              autocomplete="new-password"
+            >
+            {% if form.password1.errors %}
+              <div class="invalid-feedback d-block">{{ form.password1.errors }}</div>
+            {% endif %}
+          </div>
+
+          {# Password rules (help panel) #}
+          {% if form.password1.help_text %}
+            <div class="auth-help mb-3">
+              <div class="auth-help__title">Password requirements</div>
+              <div class="auth-help__body text-muted">
+                {{ form.password1.help_text|safe }}
+              </div>
+            </div>
+          {% endif %}
+
+          {# Password 2 #}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.password2.id_for_label }}">Confirm password</label>
+            <input
+              type="password"
+              name="{{ form.password2.html_name }}"
+              id="{{ form.password2.id_for_label }}"
+              class="form-control {% if form.password2.errors %}is-invalid{% endif %}"
+              autocomplete="new-password"
+            >
+            {% if form.password2.help_text %}
+              <div class="form-text text-muted">{{ form.password2.help_text|safe }}</div>
+            {% endif %}
+            {% if form.password2.errors %}
+              <div class="invalid-feedback d-block">{{ form.password2.errors }}</div>
+            {% endif %}
+          </div>
+
+          <button class="btn btn-primary w-100 mt-2" type="submit">Create account</button>
+
+          <div class="auth-card__footer mt-3">
+            <div class="text-muted small">
+              Already have an account?
+              <a class="link-fantasy" href="{% url 'users:login' %}">Log in</a>
+            </div>
+          </div>
+        </form>
+      </section>
+
+    </div>
+  </div>
+</div>
 {% endblock %}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
+{% load roles_tags %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,7 +10,7 @@
       {% endblock %}
     </title>
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/fantasy.css' %}">
+    <link rel="stylesheet" href="{% static 'css/fantasy.css' %}?v=8">
     <style>
         .main-content {
             width: 80%;
@@ -20,8 +21,8 @@
 <body class="bg-dark-subtle text-light">
 
 <!--  NAVBAR FULL WIDTH -->
-<nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
-  <div class="container-fluid">
+<nav class="navbar navbar-expand-lg navbar-fantasy" data-bs-theme="dark">
+  <div class="container-fluid nav-shell">
 
     <a class="navbar-brand" href="#">Felines Reborn</a>
 
@@ -32,45 +33,82 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav me-auto">
-        <li class="nav-item">
-          <a class="nav-link active" href="{% url 'home' %}">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'news:news' %}">News</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'about' %}">Server Info</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'roadmap:roadmap' %}">Roadmap</a>
-        </li>
-        {% if user.is_authenticated %}
+      {% with url_name=request.resolver_match.url_name %}
+        <ul class="navbar-nav me-auto gap-lg-1">
+
           <li class="nav-item">
-            <a class="nav-link" href="/">Download</a>
-          </li>
-          {% if user.is_staff %}
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
-              CMS
+            <a class="nav-link {% if url_name == 'home' %}active{% endif %}"
+              href="{% url 'home' %}">
+              Home
             </a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="{% url 'news:add_news' %}">Add News</a></li>
-              <li><a class="dropdown-item" href="{% url 'roadmap:add_map' %}">Add Map</a></li>
-            </ul>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'admin:index' %}">Admin Panel</a>
+            <a class="nav-link {% if url_name == 'news' %}active{% endif %}"
+              href="{% url 'news:news' %}">
+              News
+            </a>
           </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if url_name == 'about' %}active{% endif %}"
+              href="{% url 'about' %}">
+              Server Info
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link {% if url_name == 'roadmap' %}active{% endif %}"
+              href="{% url 'roadmap:roadmap' %}">
+              Roadmap
+            </a>
+          </li>
+
+          {% if user.is_authenticated %}
+            {% if user|has_role:"tester" or user.is_staff %}
+              <li class="nav-item">
+                <a class="nav-link {% if url_name == 'download' %}active{% endif %}"
+                  href="{% url 'download' %}">
+                  Download
+                </a>
+              </li>
+            {% endif %}
+
+            {% if user.is_staff %}
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle {% if url_name == 'cms' %}active{% endif %}"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false">
+                  CMS
+                </a>
+
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="{% url 'cms' %}">CMS Dashboard</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item" href="{% url 'news:add_news' %}">Add News</a></li>
+                  <li><a class="dropdown-item" href="{% url 'roadmap:add_map' %}">Add Map</a></li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a class="nav-link {% if url_name == 'index' %}active{% endif %}"
+                  href="{% url 'admin:index' %}">
+                  Admin Panel
+                </a>
+              </li>
+            {% endif %}
           {% endif %}
-        {% endif %}
-      </ul>
+
+        </ul>
+      {% endwith %}
 
       <div class="dropdown">
-        <a class="nav-link text-light" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+        <a class="nav-link nav-account" href="#" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside">
           Account
         </a>
-        <ul class="dropdown-menu dropdown-menu-end">
+        <ul class="dropdown-menu dropdown-menu-end z-index-dropdown">
           {% if user.is_authenticated %}
             <li><a class="dropdown-item" href="{% url 'users:user' %}">Profile</a></li>
             <li><a class="dropdown-item" href="{% url 'users:logout' %}">Logout</a></li>
@@ -84,10 +122,8 @@
   </div>
 </nav>
 
-
-<!--  MAIN 80% -->
-<main class="page-shell py-4 py-lg-5">
-    <div class="content-panel p-3 p-md-4 p-lg-5">
+<main class="container-fluid page-shell px-4 py-2 py-lg-2">
+    <div class="content-panel">
         {% block content %}
             Felines Reborn
         {% endblock %}

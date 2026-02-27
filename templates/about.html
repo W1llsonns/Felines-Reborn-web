@@ -5,48 +5,133 @@
 {% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <h1>Felines Reborn</h1>
-    <div class="col">
-      <div class="row text-center">
-        <h3>Server Status</h3>
-        <p>Online</p>
-        <p>Players Online: 2137</p>
-        <p>Max Players: 1000</p>
-        <p>Server Uptime: 99.9%</p>
+<div class="server-wrap">
+
+  <header class="server-header">
+    <h1 class="page-title mb-1">Server Information</h1>
+    <p class="text-muted mb-0">Live status, rates and server details.</p>
+  </header>
+
+  <!-- TOP STATUS -->
+  <section class="server-status card p-3 p-md-4 mt-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+      <div>
+        <div class="text-muted small">Server Status</div>
+          <div class="d-flex align-items-center gap-2 mt-1">
+            <span class="status-dot status-dot--online"></span>
+            <span class="status-label">Online</span>
+          </div>
+        <div class="text-muted small mt-1">Uptime: 99.9%</div>
       </div>
-      <div class="row">
-        <div class="row text-center">
-          <h3>Server Settings</h3>
-        <div class="col">
-          <p>Server Rates</p>
-          <p>Exp Rate: 15x</p>
-          <p>SP Rate: 15x</p>
-          <p>Adena Rate: 15x</p>
-          <p>Drop Rate: 10x</p>
+
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="stat-pill">
+          <div class="stat-pill__label">Players Online</div>
+          <div class="stat-pill__value">2137</div>
         </div>
-        <div class="col">
-          <p>Server Drop Rates</p>
-          <p>Drop Spoil Rate: 10x</p>
-          <p>Drop Quest Rate: 10x</p>
-          <p>Drop Raid Boss Rate: 10x</p>
-          <p>Drop Grand Boss Rate: 10x</p>
-          <p>Drop Herb Rate: 10x</p>
-          <p>Drop Scroll Rate: 10x</p>
-          <p>Drop Enchant Scroll Rate: 10x</p>
-        </div> 
+        <div class="stat-pill">
+          <div class="stat-pill__label">Max Players</div>
+          <div class="stat-pill__value">1000</div>
         </div>
-      </div>
-      <div class="row text-center">
-        <h3>Server Information</h3>
-        <p>Server Name: Felines Reborn</p>
-        <p>Server Version: 1.0.0</p>
-        <p>Server Maintenance: every wednesday</p>
-        <p>Server first launch: 01-03-2026</p>
-        <p>Server location: PL</p>
-        <p>Server Discord: Link</p>
       </div>
     </div>
-  </div>
+  </section>
 
+  <div class="row g-3 g-lg-4 mt-1 mb-4">
+    <!-- RATES -->
+    <div class="col-lg-6">
+      <section class="card p-3 p-md-4 h-100">
+        <h3 class="section-title mb-3">Server Rates</h3>
+
+        <div class="kv">
+          <div class="kv__row">
+            <div class="kv__key">EXP Rate</div>
+            <div class="kv__val">{{ rates.RateXp }}x</div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">SP Rate</div>
+            <div class="kv__val">{{ rates.RateSp }}x</div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Adena Rate</div>
+            <div class="kv__val">{{ adena_rate }}x</div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Drop Rate</div>
+            <div class="kv__val">{{ rates.DeathDropChanceMultiplier }}x</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- DROP / SPOIL -->
+    <div class="col-lg-6">
+      <section class="card p-3 p-md-4 h-100">
+        <h3 class="section-title mb-3">Drop & Spoil</h3>
+
+        <div class="kv">
+          <div class="kv__row">
+            <div class="kv__key">Drop Amount</div>
+            <div class="kv__val">{{ rates.DeathDropAmountMultiplier }}x</div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Spoil Chance</div>
+            <div class="kv__val">{{ rates.SpoilDropChanceMultiplier }}x</div>
+          </div>
+          <div class="kv__row">
+            <div class="kv__key">Spoil Amount</div>
+            <div class="kv__val">{{ rates.SpoilDropAmountMultiplier }}x</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- SERVER DETAILS -->
+    <div class="col-12">
+      <section class="card p-3 p-md-4">
+        <h3 class="section-title mb-3">Details</h3>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">Server Name</div>
+              <div class="detail-tile__v">Felines Reborn</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">Version</div>
+              <div class="detail-tile__v">1.0.0</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">Maintenance</div>
+              <div class="detail-tile__v">Every Wednesday</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">First Launch</div>
+              <div class="detail-tile__v">01-03-2026</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">Location</div>
+              <div class="detail-tile__v">PL</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="detail-tile">
+              <div class="detail-tile__k">Discord</div>
+              <div class="detail-tile__v"><a class="link-fantasy" href="#">Link</a></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</div>
 {% endblock %}

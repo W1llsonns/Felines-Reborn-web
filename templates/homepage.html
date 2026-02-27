@@ -5,14 +5,78 @@
 {% endblock %}
 
 {% block content %}
-  <div class="container-fluid">
-    <div class="row text-center pt-2 mb-4">
-      <h1>Felines Reborn</h1>
+<div class="home-wrap">
+
+  <!-- HERO -->
+  <section class="home-hero text-center">
+    <h1 class="home-hero__title">Felines Reborn</h1>
+    <p class="home-hero__subtitle">
+      A classic MMORPG reborn — created by a player, for players.
+    </p>
+
+    <p class="home-hero__desc">
+      Built on the solid foundation of L2J Mobius H5 and expanded with custom features,
+      Felines Reborn brings back the depth, content and progression that modern MMOs are missing —
+      without sacrificing comfort and accessibility.
+    </p>
+
+    <div class="home-hero__actions mt-4">
+      <a href="{% url 'download' %}" class="btn btn-primary btn-lg me-2">
+        Download & Play
+      </a>
+      <a href="{% url 'roadmap:roadmap' %}" class="btn btn-outline-light btn-lg">
+        View Roadmap
+      </a>
     </div>
-    <div class="row text-center pt-2 pb-4">
-      <div class="col-sm-12">
-          <h3>Welcome to Felines Reborn, the ultimate MMORPG experience for cat lovers!</h3>
-          <p>In Felines Reborn, you can create your own feline character and embark on epic quests, explore a vast open world, and battle fierce monsters. With stunning graphics, immersive gameplay, and a vibrant community of players, Felines Reborn is the purr-fect game for anyone who loves cats and adventure.</p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="home-features mt-5">
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="home-card h-100">
+          <h3 class="home-card__title">Classic Depth</h3>
+          <p>
+            Based on the L2J Mobius H5 project, preserving the structure,
+            balance and content of a true classic MMORPG.
+          </p>
+        </div>
       </div>
+
+      <div class="col-md-4">
+        <div class="home-card h-100">
+          <h3 class="home-card__title">Quality of Life</h3>
+          <p>
+            Easier class change, improved C–S grade equipment access,
+            supportive buffer NPC and an expanded custom community board.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="home-card h-100">
+          <h3 class="home-card__title">Fresh Systems</h3>
+          <p>
+            Planned features include Daily Rewards, Daily Quests,
+            and a Code Redeem system — bringing modern engagement
+            without limiting core gameplay.
+          </p>
+        </div>
+      </div>
+
     </div>
+  </section>
+
+  <!-- WHY THIS SERVER -->
+  <section class="home-vision mt-5 text-center">
+    <h2 class="section-title">Why Felines Reborn?</h2>
+    <p class="mt-3">
+      Many modern MMOs launch with limited content and artificial restrictions.
+      Felines Reborn is designed to deliver a complete experience from day one —
+      meaningful progression, rewarding gameplay and a strong community.
+    </p>
+  </section>
+
+</div>
 {% endblock %}
