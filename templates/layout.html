@@ -42,7 +42,7 @@
           <a class="nav-link" href="{% url 'about' %}">Server Info</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="{% url 'roadmap' %}">Roadmap</a>
+          <a class="nav-link" href="{% url 'roadmap:roadmap' %}">Roadmap</a>
         </li>
         {% if user.is_authenticated %}
           <li class="nav-item">
@@ -55,7 +55,7 @@
             </a>
             <ul class="dropdown-menu">
               <li><a class="dropdown-item" href="{% url 'news:add_news' %}">Add News</a></li>
-              <li><a class="dropdown-item" href="{% url 'roadmap' %}">Add Map</a></li>
+              <li><a class="dropdown-item" href="{% url 'roadmap:add_map' %}">Add Map</a></li>
             </ul>
           </li>
           <li class="nav-item">
@@ -85,8 +85,8 @@
 
 
 <!--  MAIN 80% -->
-<main class="main-content mt-4">
-    <div class="bg-success p-3">
+<main class="main-content">
+    <div class="bg-success">
         {% block content %}
             Felines Reborn
         {% endblock %}

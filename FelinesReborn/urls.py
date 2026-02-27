@@ -26,5 +26,6 @@ urlpatterns = [
     path('about/', views.about, name='about'),
     path('roadmap/', views.roadmap, name='roadmap'),
     path('users/', include('users.urls')),
-    path('news/', include('news.urls')),    
+    path('news/', include('news.urls')),
+    path('roadmap/', include('roadmap.urls')),    
 ]

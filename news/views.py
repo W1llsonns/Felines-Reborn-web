@@ -16,7 +16,7 @@ def add_news_view(request):
         form = forms.NewsForm(request.POST)
         if form.is_valid():
             form.save()
-            return render(request, 'news/addnews.html', {'form': form, 'success': True})
+            return news_view(request)
     else:
         form = forms.NewsForm()
-    return render(request, 'news/addnews.html', {'form': form})
+    return render(request, 'news/add_news.html', {'form': form})

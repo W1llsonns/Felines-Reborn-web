@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+  Add Map - Felines Reborn
+{% endblock %}
+{% block content %}
+    <div class="container-fluid text-center">
+      <h1>Add New Map</h1>
+      <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="id_name" class="form-label">Map Name</label>
+          {{ form.name }}
+        </div>
+        <div class="mb-3">
+          <label for="id_description" class="form-label">Description</label>
+          {{ form.description }}
+        </div>
+        <div class="mb-3">
+          <label for="id_est_release" class="form-label">Estimated Release</label>
+          {{ form.est_release }}
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+{% endblock %}
