@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import os
 import django
+import dj_database_url
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -82,14 +83,19 @@ WSGI_APPLICATION = 'FelinesReborn.wsgi.application'
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("DB_NAME", "felinesreborn"),
-        "USER": os.getenv("DB_USER", "super_feline"),
-        "PASSWORD": os.getenv("DB_PASSWORD", ""),
-        "HOST": os.getenv("DB_HOST", "127.0.0.1"),
-        "PORT": os.getenv("DB_PORT", "5432"),
-    },
+    #'default': {
+    #    "ENGINE": "django.db.backends.postgresql",
+    #    "NAME": os.getenv("DB_NAME", "felinesreborn"),
+    #    "USER": os.getenv("DB_USER", "super_feline"),
+    #    "PASSWORD": os.getenv("DB_PASSWORD", ""),
+    #    "HOST": os.getenv("DB_HOST", "127.0.0.1"),
+    #    "PORT": os.getenv("DB_PORT", "5432"),
+    #},
+
+    "default": dj_database_url.config(
+        default=os.getenv("DATABASE_URL"),
+        conn_max_age=600,
+    )
 
     #'game': {
     #    "ENGINE": "django.db.backends.mysql",
