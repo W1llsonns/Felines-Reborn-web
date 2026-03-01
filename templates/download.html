@@ -78,9 +78,11 @@
             </div>
 
             <!-- Dummy button: looks real, does nothing -->
-            <button type="button" class="btn btn-primary btn-lg w-100">
-                Download Server Pack
-            </button>
+            <form method="get" action="{% url 'download_server_files' %}">
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    Download Server Pack    
+                </button>
+            </form>
 
                 <div class="small download-muted mt-3">
                     Quick install: extract into your Lineage II folder and overwrite when prompted.

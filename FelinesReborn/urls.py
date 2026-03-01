@@ -25,6 +25,7 @@ urlpatterns = [
     path('', views.homepage, name='home'),
     path('about/', views.about, name='about'),
     path('download/', views.download, name='download'),
+    path('download/server-files/', views.download_server_files, name='download_server_files'),
     path('cms/', views.cms, name='cms'),
     path('users/', include('users.urls')),
     path('news/', include('news.urls')),

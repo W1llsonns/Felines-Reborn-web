@@ -19,7 +19,7 @@ def register_view(request):
 
                 GameAccountProvision.objects.create(
                     username=form.cleaned_data["username"],
-                    password_hash=game_password_hash(form.cleaned_data["password1"], algo="sha256"),
+                    password_hash=game_password_hash(form.cleaned_data["password1"], algo="sha1"),
                     status=GameAccountProvision.Status.PENDING,
                 )
 
