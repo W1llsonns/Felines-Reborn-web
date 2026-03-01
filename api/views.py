@@ -1,0 +1,48 @@
+from datetime import timezone
+
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.conf import settings
+from django.views.decorators.http import require_GET, require_POST
+
+from users.models import GameAccountProvision
+
+# Create your views here.
+def _agent_auth_ok(request):
+    header = request.headers.get("Authorization", "")
+    return header == f"Bearer {settings.AGENT_TOKEN}"
+
+@require_GET
+def agent_pending(request):
+    if not _agent_auth_ok(request):
+        return JsonResponse({"detail": "Unauthorized"}, status=401)
+    
+    limit = int(request.GET.get("limit", 20))
+    qs = (GameAccountProvision.objects.filter(status="PENDING").order_by("created_at")[:limit])
+
+    data = [{
+        "id": row.id,
+        "username": row.username,
+        "password_hash": row.password_hash,
+    } for row in qs]
+
+    return JsonResponse(data, safe=False)
+
+@require_POST
+def agent_mark(request, pk: int):
+    if not _agent_auth_ok(request):
+        return JsonResponse({"detail": "Unauthorized"}, status=401)
+    
+    import json
+    payload = json.loads(request.body.decode("utf-8"))
+
+    status = payload.get("status")
+    error = payload.get("error")
+
+    row = GameAccountProvision.objects.get(pk=pk)
+    row.status = status
+    row.error_message = error if status == "FAILED" else None
+    row.processed_at = timezone.now()
+    row.save(update_fields=["status", "error_message", "processed_at"])
+
+    return JsonResponse({"ok": True})
