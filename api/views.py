@@ -1,4 +1,4 @@
-from datetime import timezone
+from django.utils import timezone
 
 from django.http import JsonResponse
 from django.shortcuts import render
@@ -20,12 +20,13 @@ def agent_pending(request):
     limit = int(request.GET.get("limit", 20))
     qs = (GameAccountProvision.objects.filter(status="PENDING").order_by("created_at")[:limit])
 
-    data = [{
-        "id": row.id,
-        "username": row.username,
-        "password_hash": row.password_hash,
-    } for row in qs]
+    qs = GameAccountProvision.objects.filter(status=GameAccountProvision.Status.PENDING).order_by("created_at")[:limit]
 
+    data = [{
+        "id": r.id, 
+        "username": r.username, 
+        "password_hash": r.password_hash
+        } for r in qs]
     return JsonResponse(data, safe=False)
 
 @require_POST
@@ -38,6 +39,9 @@ def agent_mark(request, pk: int):
 
     status = payload.get("status")
     error = payload.get("error")
+
+    if status not in GameAccountProvision.Status.values:
+        return JsonResponse({"detail": "Invalid status"}, status=400)
 
     row = GameAccountProvision.objects.get(pk=pk)
     row.status = status
