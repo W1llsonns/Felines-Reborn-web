@@ -5,44 +5,52 @@
 {% endblock %}
 
 {% block content %}
-<div class="news-simple">
+<div class="news-wrap">
 
-  <h1 class="page-title mb-4">News</h1>
+  <!-- HERO -->
+  <header class="news-hero">
+    <div class="news-hero__inner">
+      <div class="news-hero__top">
+        <h1 class="news-hero__title">News</h1>
+        <span class="news-hero__badge">Latest updates</span>
+      </div>
+      <p class="news-hero__subtitle">
+        Patch notes, announcements, and development updates from Felines Reborn.
+      </p>
+    </div>
+  </header>
 
-  <div class="news-list">
-
+  <!-- LIST -->
+  <section class="news-grid pb-5">
     {% for item in news %}
-      <article class="news-item">
-        <h3 class="news-item__title">
-          {{ item.title }}
-        </h3>
-
-        <div class="news-item__meta">
-          Published on {{ item.created_at }}
+      <article class="news-card">
+        <div class="news-card__meta">
+          <span class="news-card__date">
+            Published on {{ item.created_at|date:"F j, Y, P" }}
+          </span>
         </div>
 
-        <p class="news-item__excerpt">
-          {{ item.content|truncatechars:220 }}
+        <h2 class="news-card__title">
+          {{ item.title }}
+        </h2>
+
+        <p class="news-card__excerpt">
+          {{ item.content|truncatechars:260 }}
         </p>
 
-        {% if not forloop.last %}
-          <div class="news-sep" aria-hidden="true">
-            <svg viewBox="0 0 900 24" class="sep-svg" role="img" focusable="false">
-              <path d="M10 12H360" />
-              <path d="M540 12H890" />
-              <path d="M430 12c10-10 30-10 40 0c-10 10-30 10-40 0Z" />
-              <path d="M420 12c20-18 40-18 60 0" />
-              <path d="M420 12c20 18 40 18 60 0" />
-            </svg>
-          </div>
-        {% endif %}
-
+        <div class="news-card__footer">
+          <a class="btn btn-primary btn-sm" href="{% url 'news:news_detail' item.pk %}">
+            Read more
+          </a>
+        </div>
       </article>
     {% empty %}
-      <p class="text-muted">No news yet.</p>
+      <div class="news-empty">
+        <h3 class="news-empty__title">No news yet.</h3>
+        <p class="news-empty__text text-muted">Check back soon — we’re cooking.</p>
+      </div>
     {% endfor %}
-
-  </div>
+  </section>
 
 </div>
 {% endblock %}

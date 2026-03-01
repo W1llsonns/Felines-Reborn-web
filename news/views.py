@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from .models import News
 from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
@@ -20,3 +20,7 @@ def add_news_view(request):
     else:
         form = forms.NewsForm()
     return render(request, 'news/add_news.html', {'form': form})
+
+def news_detail_view(request, news_id):
+    item = get_object_or_404(News, id=news_id)   # albo pk=news_id
+    return render(request, "news/news_detail.html", {"news": item})
