@@ -4,6 +4,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.conf import settings
 from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.csrf import csrf_exempt
 
 from users.models import GameAccountProvision
 
@@ -30,6 +31,7 @@ def agent_pending(request):
     return JsonResponse(data, safe=False)
 
 @require_POST
+@csrf_exempt
 def agent_mark(request, pk: int):
     if not _agent_auth_ok(request):
         return JsonResponse({"detail": "Unauthorized"}, status=401)
