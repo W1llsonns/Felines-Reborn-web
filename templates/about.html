@@ -1,5 +1,7 @@
 {% extends 'layout.html' %}
 
+{% load extras %}
+
 {% block title %}
   Server Information
 {% endblock %}
@@ -56,9 +58,13 @@
             <div class="kv__key">Adena Rate</div>
             <div class="kv__val">{{ adena_rate }}x</div>
           </div>
-          <div class="kv__row">
-            <div class="kv__key">Drop Rate</div>
-            <div class="kv__val">{{ rates.DeathDropChanceMultiplier }}x</div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium XP</div>
+            <div class="kv__val">{{ premium.PremiumRateXp|mul:100 }}%</div>
+          </div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium SP</div>
+            <div class="kv__val">{{ premium.PremiumRateSp|mul:100 }}%</div>
           </div>
         </div>
       </section>
@@ -71,6 +77,10 @@
 
         <div class="kv">
           <div class="kv__row">
+            <div class="kv__key">Drop Rate</div>
+            <div class="kv__val">{{ rates.DeathDropChanceMultiplier }}x</div>
+          </div>
+          <div class="kv__row">
             <div class="kv__key">Drop Amount</div>
             <div class="kv__val">{{ rates.DeathDropAmountMultiplier }}x</div>
           </div>
@@ -81,6 +91,22 @@
           <div class="kv__row">
             <div class="kv__key">Spoil Amount</div>
             <div class="kv__val">{{ rates.SpoilDropAmountMultiplier }}x</div>
+          </div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium Drop Rate</div>
+            <div class="kv__val">{{ premium.PremiumRateDropChance|mul:100 }}%</div>
+          </div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium Drop Amount</div>
+            <div class="kv__val">{{ premium.PremiumRateDropAmount|mul:100 }}%</div>
+          </div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium Spoil Rate</div>
+            <div class="kv__val">{{ premium.PremiumRateSpoilChance|mul:100 }}%</div>
+          </div>
+          <div class="kv__row premium-card premium-glow">
+            <div class="kv__key">Premium Spoil Amount</div>
+            <div class="kv__val">{{ premium.PremiumRateSpoilAmount|mul:100 }}%</div>
           </div>
         </div>
       </section>
